@@ -1,62 +1,102 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Padha babu padha</title>
-	<link rel = "stylesheet" href="style.css">
+	<title>Padha Babu</title>
+	<link rel="stylesheet" href="style.css">
 </head>
 <body>
-	<!-- Header and Navigation -->
 	<header>
-		<h1>Padha Babu</h1>
-		<nav aria-label = "Main Navigation">
-		<ul>
-			<li><a href="Courses">Courses</a></li>
-			<li><a href="tutorials">Tutorials</a></li>
-			<li><a href="Announcements">Announcements</a></li>
-			<li><a href="Contact">Contacts</a></li>
-		</ul>
+		<div class="container header-bar">
+			<h1>Padha Babu</h1>
+			<nav aria-label="Main Navigation">
+				<ul>
+					<li><a href="#courses">Courses</a></li>
+					<li><a href="#tutorials">Tutorials</a></li>
+					<li><a href="#announcements">Announcements</a></li>
+					<li><a href="#contact">Contact</a></li>
+				</ul>
+			</nav>
+		</div>
 	</header>
-	
 
-	<div class = "Layout">
+	<div class="container layout">
 		<main>
-			<section id = "courses">
+			<section id="courses">
+				<h2>Courses</h2>
+				<div class="course-grid">
+					<article class="card featured">
+						<h3>Python</h3>
+						<p>Learn how Python works and build core programming logic.</p>
+						<ul>
+							<li>Python workflow</li>
+							<li>Python libraries</li>
+						</ul>
+						<figure>
+							<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMKRChBhpV0kgBR24qyVb0Z5KB0YEbGxRWQu2RRI7kuw&s=10" alt="Python programming language logo">
+							<figcaption>Figure 1: Python language logo.</figcaption>
+						</figure>
+					</article>
+
+					<article class="card">
+						<h3>HTML &amp; CSS</h3>
+						<p>Build clean, responsive pages using semantic HTML and CSS layouts.</p>
+						<figure>
+							<img src="https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?auto=format&fit=crop&w=600&q=80" alt="Web development workspace with notebook and laptop">
+							<figcaption>Figure 2: Frontend layout practice.</figcaption>
+						</figure>
+					</article>
+				</div>
+			</section>
+
+			<section id="tutorials">
+				<h2>Tutorials</h2>
 				<article>
-					<h3>Python</h3>
-					<p>Learn how python works</p>
-					<ul>
-						<li>Python workflow</li>
-						<li>Python libraries</li>
-					</ul>
+					<h3>Python Video Tutorial</h3>
+					<p>Step-by-step introduction to Python fundamentals.</p>
+					<iframe width="560" height="315" src="https://www.youtube.com/embed/kqtD5dpn9C8" title="Python Tutorial" allowfullscreen></iframe>
+				</article>
+
+				<article>
+					<h3>Sample Lecture Clip</h3>
 					<figure>
-						<img src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMKRChBhpV0kgBR24qyVb0Z5KB0YEbGxRWQu2RRI7kuw&s=10" alt = "python logo" />
-						<figcaption>Figure 1: Python language logo.<figcaption>
+						<video controls>
+							<source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
+						</video>
+						<figcaption>Figure 3: Recorded lecture clip.</figcaption>
+					</figure>
+				</article>
+
+				<article>
+					<h3>Quick Audio Summary</h3>
+					<figure>
+						<audio controls>
+							<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+						</audio>
+						<figcaption>Figure 4: Revision audio summary.</figcaption>
 					</figure>
 				</article>
 			</section>
-
-			<section id = "Tutorials">
-				<h3>Tutorials for python</h3>
-				<article>
-					<p>Python Tutorial</p>
-					<iframe width = "560" height = "315" src = "https://www.youtube.com/embed/kqtD5dpn9C8" title = "Python Tutorial" allowfullscreen></iframe>
-				</article>
-			</section>
-
-			<section id = "Accouncemnets">
-				<h3>Tutoril and courses announcemnets</h3>
-				<article>
-					<h3>Nov 10: New Topics uploaded</h3>
-					<p>Updated notes on python libraries</p>
-				</article>
-				<article>
-					<h3>Now 11: New tutorials on Numpy uploaded</h3>
-					<p>Numpy Tutorials</p>
-				</article>
-			</section>
 		</main>
+
+		<aside id="announcements">
+			<h2>Announcements</h2>
+			<article>
+				<h3>Nov 10: New Topics Uploaded</h3>
+				<p>Updated notes on Python libraries.</p>
+			</article>
+			<article>
+				<h3>Nov 11: NumPy Tutorials</h3>
+				<p>New tutorials on NumPy uploaded.</p>
+			</article>
+		</aside>
 	</div>
+
+	<footer id="contact">
+		<div class="container">
+			<p>Padha Babu &bull; Student Learning Resource Platform &bull; support@padhababu.edu</p>
+		</div>
+	</footer>
 </body>
 </html>
