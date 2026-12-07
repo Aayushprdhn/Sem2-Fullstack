@@ -1,11 +1,14 @@
 <?php
-$courses = [
+$featuredCourses = [
 	[
 		"title" => "Python",
 		"description" => "Learn how Python works and build core programming logic.",
 		"image" => "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMKRChBhpV0kgBR24qyVb0Z5KB0YEbGxRWQu2RRI7kuw&s=10",
 		"alt" => "Python programming language logo",
-		"category" => "Programming",
+		"category" => [
+			"name" => "Programming",
+			"length" => "6 weeks"
+		],
 		"topics" => ["Python workflow", "Python libraries"]
 	],
 	[
@@ -13,7 +16,10 @@ $courses = [
 		"description" => "Build clean, responsive pages using semantic HTML and CSS layouts.",
 		"image" => "https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?auto=format&fit=crop&w=600&q=80",
 		"alt" => "Web development workspace with notebook and laptop",
-		"category" => "Web Design",
+		"category" => [
+			"name" => "Web Design",
+			"length" => "5 weeks"
+		],
 		"topics" => []
 	],
 	[
@@ -21,10 +27,24 @@ $courses = [
 		"description" => "Work with multi-dimensional arrays, vectorized math, and matrix operations.",
 		"image" => "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
 		"alt" => "Data analytics charts and code on a display",
-		"category" => "Data & AI",
+		"category" => [
+			"name" => "Data & AI",
+			"length" => "8 weeks"
+		],
 		"topics" => ["Array creation & shapes", "Broadcasting & linear algebra"]
 	]
 ];
+
+$courseSummaries = array_map(
+	fn($course) => $course["title"] . " (" . $course["category"]["length"] . ")",
+	$featuredCourses
+);
+
+$totalWeeks = array_reduce(
+	$featuredCourses,
+	fn($total, $course) => $total + (int) $course["category"]["length"],
+	0
+);
 ?>
 
 <!DOCTYPE html>
@@ -55,7 +75,7 @@ $courses = [
 			<section id="courses">
 				<h2>Courses</h2>
 				<div class="course-grid">
-					<?php foreach ($courses as $index => $course): ?>
+					<?php foreach ($featuredCourses as $index => $course): ?>
 						<article class="card<?= $index === 0 ? ' featured' : '' ?>">
 							<h3><?= htmlspecialchars($course["title"], ENT_QUOTES, 'UTF-8') ?></h3>
 							<p><?= htmlspecialchars($course["description"], ENT_QUOTES, 'UTF-8') ?></p>
@@ -66,7 +86,7 @@ $courses = [
 									<?php endforeach; ?>
 								</ul>
 							<?php endif; ?>
-							<span class="category"><?= htmlspecialchars($course["category"], ENT_QUOTES, 'UTF-8') ?></span>
+							<span class="category"><?= htmlspecialchars($course["category"]["name"], ENT_QUOTES, 'UTF-8') ?></span>
 							<figure>
 								<img src="<?= htmlspecialchars($course["image"], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($course["alt"], ENT_QUOTES, 'UTF-8') ?>">
 								<figcaption>Figure <?= $index + 1 ?>: <?= htmlspecialchars($course["title"], ENT_QUOTES, 'UTF-8') ?>.</figcaption>
@@ -74,6 +94,19 @@ $courses = [
 						</article>
 					<?php endforeach; ?>
 				</div>
+
+				<div class="course-overview">
+					<h3>Course at a glance</h3>
+					<ul>
+						<?php foreach ($courseSummaries as $summary): ?>
+							<li><?= htmlspecialchars($summary, ENT_QUOTES, 'UTF-8') ?></li>
+						<?php endforeach; ?>
+					</ul>
+				</div>
+
+				<?php
+				echo "<p>Total study time: " . htmlspecialchars((string) $totalWeeks, ENT_QUOTES, 'UTF-8') . " weeks</p>";
+				?>
 			</section>
 
 			<section id="tutorials">

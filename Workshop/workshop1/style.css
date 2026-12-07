@@ -198,3 +198,13 @@ footer {
 	border-radius: 999px;
 	margin-top: 0.25rem;
 }
+
+.course-overview {
+	margin-top: 1.5rem;
+	padding-top: 1rem;
+	border-top: 1px solid #e2e8f0;
+}
+
+.course-overview ul {
+	margin: 0.5rem 0 0.75rem 1.25rem;
+}
